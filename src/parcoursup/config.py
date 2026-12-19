@@ -12,7 +12,12 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 
 # Auteurs du rapport (page de titre du rapport complet) : ajouter ici les autres membres du groupe
-AUTEURS = ["Sidi Essaadouni"]
+AUTEURS = ["Sidi ESSAADOUNI", "Beifang CHEN"]
+# Enseignant référent de la SAE, affiché sous les auteurs (laisser vide pour ne rien afficher)
+ENCADRANT = "David HEBERT"
+
+# Remerciements, affichés sur la page de titre (laisser vide pour ne rien afficher)
+REMERCIEMENTS = "Nous remercions David HEBERT pour son soutien et son accompagnement tout au long de cette SAE."
 RAW = RACINE / "data" / "raw"
 INTERIM = RACINE / "data" / "interim"
 PROCESSED = RACINE / "data" / "processed"

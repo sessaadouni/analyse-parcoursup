@@ -200,9 +200,15 @@ PAGE_DE_TITRE = """
 
 **{auteurs}**
 
+{encadrant}
+
+{remerciements}
+
 ## Présentation de la SAE
 
 Chaque année, des milliers de lycéens et d'étudiants demandent les BUT de l'IUT de Villetaneuse sur ParcourSup. Pour chaque formation, un jury examine les dossiers et les classe. Cette SAE part des exports ParcourSup, pseudonymisés, de quatre formations : Réseaux et télécommunications (RT), Génie électrique et informatique industrielle (GEII) et Informatique (INFO) pour la campagne 2023, Science des données (SD) pour la campagne 2022.
+
+L'exemple d'analyse des données SD et la matrice de coefficients fournis par l'enseignant servent de point de départ et de référence.
 
 Le sujet demande d'étudier ces données avec des méthodes statistiques, de répondre à au moins trois questions de corrélation, et de proposer un classement des candidats en détaillant tout ce qui y mène.
 
@@ -234,7 +240,11 @@ def est_bibliotheque_plotly(sortie):
 
 def rapport_complet(notebooks):
   """Réunit les notebooks exécutés en un seul, précédé d'une page de titre."""
-  page = PAGE_DE_TITRE.format(auteurs=" · ".join(config.AUTEURS)).strip()
+  encadrant = f"Enseignant référent : {config.ENCADRANT}" if config.ENCADRANT else ""
+  remerciements = f"*{config.REMERCIEMENTS}*" if config.REMERCIEMENTS else ""
+  page = PAGE_DE_TITRE.format(
+    auteurs=" · ".join(config.AUTEURS), encadrant=encadrant, remerciements=remerciements
+  ).strip()
   cellules = [nbformat.v4.new_markdown_cell(page)]
   bibliotheque_vue = False
   for numero, chemin in enumerate(notebooks, start=1):

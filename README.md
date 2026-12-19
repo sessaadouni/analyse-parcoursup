@@ -2,6 +2,8 @@
 
 Analyse des candidatures ParcourSup de quatre BUT de l'IUT de Villetaneuse (RT, GEII, INFO, SD), réalisée pour la SAE Passerelle S3.
 
+Sidi ESSAADOUNI, en binôme avec Beifang CHEN. Encadrement : David HEBERT.
+
 Objectif : étudier ce qui explique la décision des jurys et proposer un classement des candidats.
 
 ## Contenu
