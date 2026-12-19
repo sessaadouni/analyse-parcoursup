@@ -1,0 +1,68 @@
+[project]
+name = "sae-parcoursup"
+version = "0.1.0"
+description = "Analyse des vœux ParcourSup de quatre départements d'IUT et proposition d'un classement justifiable"
+readme = "README.md"
+authors = [{ name = "Sidi Essaadouni" }]
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scipy>=1.11",
+  "openpyxl>=3.1",
+  "plotly>=5.18",
+  "statsmodels>=0.14",
+  "scikit-learn>=1.4",
+]
+
+[dependency-groups]
+# Travailler dans les notebooks et produire les rapports HTML
+notebooks = [
+  "jupyterlab>=4.0",
+  "ipywidgets>=8.1",
+  "nbformat>=5.9",
+  "nbconvert>=7.10",
+]
+# Qualité du code
+dev = [
+  "ruff>=0.6",
+  "pytest>=8.0",
+  "pre-commit>=3.7",
+  "nbstripout>=0.7",
+]
+
+[tool.uv]
+default-groups = ["notebooks", "dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/parcoursup"]
+
+# ---------------------------------------------------------------------------
+# Ruff : linter + formateur (remplace flake8, isort et black)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 120
+indent-width = 2
+target-version = "py311"
+extend-exclude = ["rapport"]  # exports générés : pas du code à relire
+
+[tool.ruff.lint]
+select = [
+  "E",   # erreurs de style (pycodestyle)
+  "F",   # erreurs logiques : variables inutilisées, imports manquants (pyflakes)
+  "I",   # ordre des imports
+  "B",   # pièges courants (bugbear) : ex. arguments par défaut mutables
+  "UP",  # syntaxe Python moderne
+]
+ignore = ["E501"]  # longueur de ligne gérée par le formateur
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*.ipynb" = ["E402"]  # dans un notebook, les imports ne sont pas toujours en tête
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

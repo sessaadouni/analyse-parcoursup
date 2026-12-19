@@ -1,0 +1,5 @@
+# Les notebooks sont enregistrés SANS leurs sorties dans git (filtre nbstripout) :
+# aucune ligne de données ne part sur GitHub, et ta copie locale reste intacte.
+# Activer le filtre une fois après le clone : uv run nbstripout --install
+*.ipynb filter=nbstripout
+*.ipynb diff=ipynb

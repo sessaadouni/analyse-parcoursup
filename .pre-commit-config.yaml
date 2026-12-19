@@ -1,0 +1,24 @@
+# Vérifications lancées automatiquement à chaque `git commit`
+# Installation (une fois) : uv run pre-commit install
+# Les sorties des notebooks sont retirées par un filtre git (nbstripout, voir .gitattributes),
+# pas par un hook : ainsi ta copie locale garde ses résultats.
+repos:
+  # Lint et formatage du code Python (et des notebooks)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  # Garde-fous généraux
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=2000]
+        exclude: \.ipynb$   # mesuré avant le filtre nbstripout, donc avec les graphiques
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml

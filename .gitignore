@@ -1,0 +1,39 @@
+# --- Données ParcourSup : JAMAIS versionnées ---------------------------------
+# Données personnelles, même pseudonymisées. Seuls les dossiers vides restent (.gitkeep).
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.pkl
+*.parquet
+
+# --- Exports générés (outils/exporter.py) ----------------------------------
+rapport/*
+!rapport/.gitkeep
+
+# --- Python / uv ------------------------------------------------------------
+# Attention : uv.lock DOIT être versionné (il fige les versions exactes).
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# --- Jupyter ----------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Secrets et environnement -----------------------------------------------
+.env
+
+# --- Éditeurs et systèmes ---------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.~lock.*
